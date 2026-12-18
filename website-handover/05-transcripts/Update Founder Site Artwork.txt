@@ -1,0 +1,63 @@
+Update Founder Site Artwork
+https://chatgpt.com/c/6b1f9b7c-3dfc-83ea-aa29-270814e7dd86
+Visible-message export. Original message text follows each role heading. Output bytes and unavailable text are not reconstructed. Reader gaps: 17cf45f7-608e-44df-bb77-b478004458d3
+
+[Nandus | 2026-12-14T07:32:11.787Z | dca48b63-8a03-4c12-9b09-b24bc70e769a]
+i need all of this [https://www.figma.com/proto/NIx99SDlVFNPmoE7DpIsg2/Kali-Kofi-Coffee-Labels-and-Tags?node-id=4-3&t=0ZGiClLxLoXBntOF-1](https://www.figma.com/proto/NIx99SDlVFNPmoE7DpIsg2/Kali-Kofi-Coffee-Labels-and-Tags?node-id=4-3\&t=0ZGiClLxLoXBntOF-1) and the founder site updated with the latest artwork found here
+
+────────────────────
+
+[Nandus | 2026-12-14T08:35:22.647Z | 17afe359-9b6b-407a-a935-23cb41ba063a]
+i need all of this [https://www.figma.com/proto/NIx99SDlVFNPmoE7DpIsg2/Kali-Kofi-Coffee-Labels-and-Tags?node-id=4-3&t=0ZGiClLxLoXBntOF-1](https://www.figma.com/proto/NIx99SDlVFNPmoE7DpIsg2/Kali-Kofi-Coffee-Labels-and-Tags?node-id=4-3\&t=0ZGiClLxLoXBntOF-1) and the founder site updated with the latest artwork found here [https://www.figma.com/design/NIx99SDlVFNPmoE7DpIsg2/Kali-Kofi-%7C-Coffee-Labels-and-Tags?node-id=889-8295&t=0ZGiClLxLoXBntOF-1](https://www.figma.com/design/NIx99SDlVFNPmoE7DpIsg2/Kali-Kofi-%7C-Coffee-Labels-and-Tags?node-id=889-8295\&t=0ZGiClLxLoXBntOF-1) make sure that what ever you deliver is possible to send the printers
+
+────────────────────
+
+[ChatGPT | 2026-12-14T08:42:41.388Z | 82ed7f46-99be-5b5a-bf24-4b062415c39a]
+**The Figma prototype and founder site have been updated** with all ten artwork items from your latest Proof 02 board.
+
+- [Updated Figma prototype](https://www.figma.com/proto/NIx99SDlVFNPmoE7DpIsg2/Kali-Kofi-Coffee-Labels-and-Tags?node-id=4-3)
+- [Live founder review site](https://kali-kofi-founder-review.crazyginger.chatgpt.site)
+- [Kali-Kofi-Printer-Proof-02.zip](sandbox:/mnt/data/Kali-Kofi-Printer-Proof-02.zip)
+- [Proof-02-A4.pdf](sandbox:/mnt/data/Proof-02-A4.pdf)
+
+### Printer handover
+
+| Check | Status |
+|---|---|
+| Eight individual CMYK PDFs | Complete |
+| Correct trim dimensions and 3 mm bleed | Verified |
+| Visible production guides removed | Complete |
+| Three clipped 1 kg QR codes | Corrected |
+| All seven QR codes | Verified digitally |
+| Brand strip and white wordmark | Reference artwork included |
+
+**You can send the ZIP to your printer for physical proofing.** Final production approval remains subject to three checks.
+
+- White-ink separation on clear vinyl and final vinyl cut dimensions.
+- The 1 kg botanical illustration falls below 300 ppi.
+- The artwork specifies 1,000 stickers, but individual quantities total 1,100.
+
+The original Figma artwork has been preserved. Previous founder site designs are accessible through the archive. I verified publication, although full browser-based layout testing was unavailable.
+
+────────────────────
+
+[Nandus | 2026-12-14T12:20:57.356Z | 17cf45f7-608e-44df-bb77-b478004458d3]
+Make sure that one 250g and one 1kg in the founders review
+[File record: Kali Kofi 250g Option 1 spacing pass RECOMMENDED.png | https://chatgpt.com/library?file_id=libfile_b696b2dd5b8c8191af2e16a5d1abae00&account_id=personal]
+[File record: IMG_7262.png | https://chatgpt.com/library?file_id=libfile_563c56584e708191abaa02ef64f1769f&account_id=personal]
+[File record: 881615C8-ABB1-44F1-B346-E21A711DD086.png | https://chatgpt.com/library?file_id=libfile_fe0d67c827b48191a672e2437f62acfe&account_id=personal]
+[File record: IMG_7263.jpeg | https://chatgpt.com/library?file_id=libfile_c141b3c5d7e48191a8775d1587f64d45&account_id=personal]
+
+────────────────────
+
+[ChatGPT | 2026-12-14T12:23:33.663Z | fcc4285e-773e-5408-b15e-edd275d3357a]
+Updated and published the [Founder Review](https://kali-kofi-founder-review.crazyginger.chatgpt.site).
+
+The main page now shows only two labels:
+
+- **250 g** — Medium Roast Ground, using your new green artwork.
+- **1 kg** — Medium Roast Whole Bean, using the ivory artwork with the corrected QR code.
+
+[Download both actual-size A4 review samples](https://kali-kofi-founder-review.crazyginger.chatgpt.site/proof/Founder-pair.pdf).
+
+The remaining designs are retained in the full collection.

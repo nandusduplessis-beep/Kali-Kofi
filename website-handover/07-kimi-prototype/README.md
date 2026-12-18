@@ -1,0 +1,2 @@
+# Kimi website prototype
+Original 15 December 2026 handover, archived separately from the V0 HTML. The [original ZIP](Kimi_Agent_Prototype%20Handover%20Update.zip) is unchanged. Its source is the [original Library upload](https://chatgpt.com/library?file_id=libfile_b22bf436a6a081919e4b0e7a4265e28a&account_id=personal). The extracted [app/](app/) contains the React/Vite source, homepage, product page, ordering controls and assets. See the [original app README](app/README.md) for its setup notes. The code is archived as supplied, not merged, approved, or deployed.

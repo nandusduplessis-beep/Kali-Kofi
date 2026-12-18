@@ -1,0 +1,4 @@
+# Kali Kofi | Website transcript archive
+Seven readable conversations exported separately: Build Kali Kofi Order Page, Summarize chat, Branch · Summarize chat, Kali Kofi Prompt, Product Photography Direction, Update Founder Site Artwork and Creative brief options. The latter three are supporting photography, founder-site and campaign-to-site threads. The two original uploads are included unchanged: the 17 December Build Kali Kofi Order Page export and the 18 December pasted side-chat transcript. These can overlap the conversation exports.
+
+Read the conversation URL and reader gaps in each transcript header. These are the accessible transcripts, not proof that all desktop side chats or tool outputs were recovered. No missing text, attachment contents or approvals have been reconstructed. Private source material; review before forwarding.

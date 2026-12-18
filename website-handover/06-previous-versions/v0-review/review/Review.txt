@@ -1,0 +1,37 @@
+Kali Kofi evergreen | Private V0, Library version 3
+Open the downloaded HTML in a browser. All media and the original font are embedded. No live service was updated.
+
+Home and Product are actual Chromium viewport captures. Full shows the entire page. The motion walkthrough shows a 390 × 844 CSS viewport at higher capture resolution. The comparison sheets place the original V0 on the left and integrated revision on the right.
+
+The ten sections, original copy, Christmas offer and recipes remain in place. The announcement links to the existing in-page Christmas section. No separate Christmas destination was confirmed. The community form remains a preview and stores no addresses.
+
+The range keeps the pack centred over Figma 668:139, updates roast notes and background, and uses the original format glyphs. Size, grind and quantity persist across roast changes. The one-kilogram option and pairing are disabled by default. Tests enabled kiloAvailable in memory only.
+
+Image review
+Five composited previews use existing pouch assets and outlined artwork. The hero uses the Medium Ground 250 g asset. Placement is estimated from the reference, not a physical fit proof. The 1 kg previews use a separate front panel. No new side views were generated. The label guide colour was muted for presentation. Confirm the North Valley wording and correct the seal overlap on the Dark 1 kg whole bean file before release. No matching evergreen artwork was verified for Dark 250 g whole bean or either 1 kg ground variant. Those selections show an artwork notice.
+
+Existing imagery fills Pairings, Brew Guides and Community. No new Gemini photography or live Kimi direction was available. The original Malawi seal 90:10595 stands in for cleared origin photography. No supplier attribution is implied.
+
+Checks below used Chromium emulation. No physical phones or Safari were tested. Contrast samples cover primary palette pairs only. Network checks cover the private page before opening any WhatsApp link. No message was sent.
+Section order ['hero', 'christmas', 'origin', 'coffee', 'pair', 'recipes', 'brew', 'community', 'contact', 'about']
+Font [['E', 'loaded']] images [263, 300, 300, 1094, 1094, 1536, 1536, 263, 300]
+1kg option hidden True pairs 3
+320 page overflow 0 dialog overflow 0 public sizes 1 animations 0
+390 page overflow 0 dialog overflow 0 public sizes 1 animations 0
+430 page overflow 0 dialog overflow 0 public sizes 1 animations 0
+768 page overflow 0 dialog overflow 0 public sizes 1 animations 0
+1024 page overflow 0 dialog overflow 0 public sizes 1 animations 0
+1440 page overflow 0 dialog overflow 0 public sizes 1 animations 0
+Touch, keyboard Enter and Escape, duo and first pairing passed
+Dark Ground 250 g x2 R300 encoded draft OK pack
+Medium Ground 250 g x2 R300 encoded draft OK pack
+Dark Whole bean 250 g x2 R300 encoded draft OK pending
+Medium Whole bean 250 g x2 R300 encoded draft OK pack
+Dark Ground 1 kg x2 R740 encoded draft OK pending
+Medium Ground 1 kg x2 R740 encoded draft OK pending
+Dark Whole bean 1 kg x2 R740 encoded draft OK pack
+Medium Whole bean 1 kg x2 R740 encoded draft OK pack
+Missing number blocks retail, gift, trade and contact. JS errors or network requests []
+contrast f3f2ee 5c6b4d 5.11
+contrast ffffff 5c6b4d 5.73
+contrast f3f2ee 111111 16.86

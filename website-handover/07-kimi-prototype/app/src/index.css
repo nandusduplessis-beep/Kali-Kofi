@@ -1,0 +1,130 @@
+@font-face {
+  font-family: 'Urbanist';
+  src: url('/assets/urbanist.woff') format('woff');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Epilogue';
+  src: url('/assets/epilogue.woff') format('woff');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kali';
+  src: url('/assets/kali.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --ivory: #F3F2EE;
+  --moss: #5C6B4D;
+  --ink: #111111;
+  --muted-ink: #55574F;
+  --hairline: #B9BBB1;
+  --soft-moss: #E5E7DF;
+  --page-background: var(--ivory);
+  --page-foreground: var(--ink);
+  --accent: var(--moss);
+  font-family: 'Urbanist', sans-serif;
+  color: var(--page-foreground);
+  background: var(--page-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+  background: var(--page-background);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100dvh;
+  background: var(--page-background);
+  color: var(--page-foreground);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a,
+label {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+::selection {
+  color: var(--ivory);
+  background: var(--moss);
+}
+
+:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 4px;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+.site-shell {
+  min-height: 100dvh;
+  overflow: clip;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 12px 16px;
+  color: var(--ivory);
+  background: var(--ink);
+  transform: translateY(-160%);
+  transition: transform 160ms ease-out;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
