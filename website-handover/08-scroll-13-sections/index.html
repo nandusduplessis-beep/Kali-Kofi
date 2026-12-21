@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- private review copy: remove noindex only at publish -->
+<meta name="robots" content="noindex">
+<!-- the one WhatsApp business number every order link uses -->
+<meta name="wa" content="27760983038">
+<title>Kali Kofi | Malawi Coffee, Roasted in South Africa</title>
+<link rel="preload" href="assets/epilogue.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/urbanist.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/pack-mg.webp" as="image">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
+<style>
+@font-face{font-family:E;src:url(assets/epilogue.woff) format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:U;src:url(assets/urbanist.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{--ivory:#F3F2EE;--moss:#5C6B4D;--ink:#111;--white:#fff;--bg:var(--ivory);--fg:var(--ink);--navh:64px;--pad:clamp(20px,4.5vw,80px);--ease:cubic-bezier(.16,1,.3,1)}
+html{background:var(--ivory)}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-padding-top:var(--navh)}
+body{color:var(--fg);font:500 clamp(16px,1.15vw,20px)/1.5 U,sans-serif;overflow-x:clip}
+/* colour: every section is a solid palette panel. As it rises it opens from an inset rounded card to full width;
+   the fixed ground behind always holds the colour of the section under the nav, so no in-between colour ever shows */
+#ground{position:fixed;inset:0;z-index:-1;background:var(--bg)}
+[data-bg=ivory]{--bg:var(--ivory);--fg:var(--ink)}[data-bg=white]{--bg:var(--white);--fg:var(--ink)}
+[data-bg=moss]{--bg:var(--moss);--fg:var(--ivory)}[data-bg=ink]{--bg:var(--ink);--fg:var(--ivory)}
+[data-bg]{position:relative;background:var(--bg);color:var(--fg);clip-path:inset(0 var(--cx,0px) round var(--cr,0px))}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.wrap{width:min(100%,1600px);margin:auto;padding:0 var(--pad)}
+.h{font-family:E,sans-serif;font-weight:300;line-height:.98;letter-spacing:-.03em;text-transform:uppercase}
+.h b{font-weight:900}
+.lab{font-weight:700;font-size:13px;line-height:1;letter-spacing:.2em;text-transform:uppercase}
+.nb{white-space:nowrap}
+.sec{position:relative;padding:clamp(88px,14vh,180px) 0}
+/* buttons take the opposite of their section's colour */
+.btn{display:inline-flex;justify-content:space-between;align-items:center;gap:20px;min-height:56px;padding:0 24px;border:2px solid currentColor;font-weight:700;white-space:nowrap;transition:background .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn.fill{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn:hover{background:var(--fg);color:var(--bg)}.btn.fill:hover{background:transparent;color:var(--fg)}
+.btn:active{transform:translateY(1px)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid currentColor;min-height:52px}
+.seg button{padding:0 14px;font-weight:700;white-space:nowrap;min-height:49px;transition:background .2s,color .2s}
+.seg [aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.qty{display:grid;grid-template-columns:48px 40px 48px;border:1.5px solid currentColor;min-height:52px;align-items:center;text-align:center;font-weight:800}
+.qty button{height:49px;font-size:22px}.qty button:disabled{opacity:.3;cursor:default}
+.price{font:800 clamp(28px,2.6vw,44px)/1 U;font-variant-numeric:tabular-nums}
+/* reveals: hidden only once script runs, shown once, never replayed */
+.js [data-reveal]{opacity:0;transform:translate3d(0,24px,0);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+.cut{filter:drop-shadow(0 30px 34px rgba(0,0,0,.35))}
+.logo{display:flex;gap:9px;align-items:center}
+.logo i{display:block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.logo .mk{--m:url(assets/mark.svg);width:32px;height:32px}.logo .wm{--m:url(assets/wordmark.svg);width:118px;height:24px}
+
+/* 1 utility bar */
+#ubar{background:var(--ink);color:var(--ivory);font-weight:600;font-size:15px}
+#ubar .wrap{display:flex;justify-content:center;align-items:center;gap:18px;min-height:44px;position:relative}
+#ubar a{text-decoration:underline;text-underline-offset:3px}
+#ubar .x{position:absolute;right:var(--pad);width:44px;height:44px;font-size:22px}
+/* nav follows the ground colour */
+.nav{position:sticky;top:0;z-index:30;background:var(--bg);color:var(--fg)}
+.navin{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--navh);font-weight:700}
+.wide{display:flex;gap:28px}.nav a,.mbtn{min-height:48px;display:flex;align-items:center}
+.ord{justify-self:end;padding:0 18px;background:var(--fg);color:var(--bg)}
+.mbtn{display:none;gap:10px}.mbtn .ix,.mbtn[aria-expanded=true] .io{display:none}.mbtn[aria-expanded=true] .ix{display:block}
+#menu{display:grid;align-content:start;gap:4px;height:calc(100svh - var(--navh));overflow:auto;padding:8px var(--pad) 24px;font:900 30px/1 E;text-transform:uppercase;letter-spacing:-.02em;background:var(--bg)}
+#menu a{min-height:58px;border-bottom:1px solid currentColor}
+@media(max-width:1099px){.wide{display:none}.mbtn{display:flex}}
+
+/* 2 hero: a pinned stage */
+#hero{height:160svh}
+#hero .pin{position:sticky;top:var(--navh);height:calc(100svh - var(--navh));overflow:hidden}
+#hero .orig{position:absolute;top:3.5vh;width:100%;text-align:center}
+#hero h1{position:absolute;left:50%;top:8vh;width:min(92vw,1500px);translate:-50% 0}
+#hero .wmh{display:block;width:100%;aspect-ratio:1024/220;background:currentColor;-webkit-mask:url(assets/wordmark.svg) center/contain no-repeat;mask:url(assets/wordmark.svg) center/contain no-repeat}
+#hero .pack{position:absolute;left:50%;bottom:-2vh;height:min(76vh,118vw);aspect-ratio:686/1083;translate:-50% 0}
+#hero .pack img{height:100%;width:auto}
+#hero .hl,#hero .hr{position:absolute;bottom:22vh;font-size:clamp(26px,3vw,52px)}
+#hero .hl{left:var(--pad)}#hero .hr{right:var(--pad);text-align:right}
+#hero .hr .btn{margin-top:22px;min-height:66px;font-size:1.05em}
+@media(max-width:819px){
+ #hero{height:150svh}
+ #hero h1{top:7vh}
+ #hero .pack{bottom:23vh;height:min(46vh,92vw)}
+ #hero .hl,#hero .hr{bottom:4vh;font-size:clamp(22px,7vw,30px)}
+ #hero .hr .btn{position:absolute;right:0;bottom:calc(100% + 16px);margin:0;min-height:56px;font:700 16px/1 U}
+}
+
+/* 3 promotion: centred set-piece, the duo sits over the headline (V0's bag-over-wordmark move) */
+.xmas{display:grid;justify-items:center;text-align:center}
+.xmas .h{font-size:clamp(58px,11.5vw,210px);line-height:.9;margin-top:18px}
+.xmas .img{width:min(78vw,640px);margin-top:clamp(-80px,-4vw,-20px);position:relative;z-index:1}
+.xrow{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,90px);align-items:end;width:min(100%,1180px);margin-top:clamp(20px,3vw,48px);text-align:left}
+.xrow .t{max-width:30ch}
+.xrow .price{display:block;font:900 clamp(72px,9vw,160px)/1 E;margin-top:8px}
+.cfg{display:grid;gap:14px;max-width:560px}
+.cfg .r{display:grid;grid-template-columns:1fr minmax(0,260px);gap:12px;align-items:center;border-top:1px solid;padding-top:14px}
+.cfg .r h3{font:700 1.05em/1.3 U}
+.cfg .go{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:6px}
+
+/* 4 origin: full-width statement, berry K beside the copy (as in V0), the cup overlapping */
+.origin{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,2.4vw,36px);align-items:center}
+.origin .h{grid-column:1/-1;font-size:clamp(48px,8.4vw,150px)}
+.origin .k{grid-column:1/6;grid-row:2;justify-self:start;width:min(100%,480px)}
+.origin .otext{grid-column:6/9;grid-row:2}
+.origin .cupw{grid-column:9/13;grid-row:2;position:relative}
+.origin .beans{position:absolute;left:-14%;bottom:-6%;width:34%}
+.origin p{max-width:46ch;margin-top:22px}.origin p+p{font-size:1.25em;line-height:1.35;font-weight:600}
+
+/* 5 range: swipeable cards */
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(28px,4vw,56px)}
+.rhead .h{font-size:clamp(40px,5.4vw,96px)}
+.arrows{display:flex;gap:10px}.arrows button{width:56px;height:56px;border:2px solid currentColor;font-size:22px}
+.arrows button:disabled{opacity:.25}.arrows.none{visibility:hidden}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 20px)/2);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--pad) 8px;scroll-padding:0 var(--pad)}
+.track::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,2.4vw,40px);align-items:center;color:var(--ivory);padding:clamp(22px,3vw,48px)}
+.card.m{background:var(--moss);--bg:var(--moss);--fg:var(--ivory)}.card.d{background:var(--ink);--bg:var(--ink);--fg:var(--ivory)}
+.card img{height:clamp(280px,30vw,480px);width:auto}
+.card .seg{margin:0 0 14px}
+.card h3{font:900 clamp(26px,2.2vw,38px)/1 E;text-transform:uppercase;letter-spacing:-.02em}
+.card .n{margin-top:10px}
+.card .pr{margin:12px 0 18px;font-weight:600}.card .pr b{font-weight:800}
+.card .pick{width:100%;justify-content:center;border-color:var(--ivory)}
+.card .pick[aria-pressed=true]{background:var(--ivory);color:var(--ink)}
+@media(max-width:1099px){.track{grid-auto-columns:min(86vw,520px)}.card{grid-template-columns:1fr}.card img{height:min(62vw,300px);margin:0 auto}}
+
+/* 6 order */
+.order{display:grid;grid-template-columns:minmax(0,.8fr) 1.2fr;gap:clamp(24px,5vw,90px);align-items:center}
+.order .ph{aspect-ratio:1;overflow:hidden}.order .ph img{width:100%;height:100%;object-fit:cover}
+.order h2{font:800 clamp(30px,3vw,52px)/1 U;margin-bottom:22px;font-variant-numeric:tabular-nums}
+.order .ctl{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.order .ctl .seg:first-child{grid-column:1/-1}
+.order .end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:26px;padding-top:22px;border-top:1px solid}
+.order .tip{margin-top:22px;max-width:56ch;opacity:.85}
+
+/* 7 pairings: two drinks pull apart */
+.pairs .h{font-size:clamp(40px,5.4vw,96px);text-align:center}
+.pairs .lead{max-width:44ch;margin:22px auto 0;text-align:center}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,6vw,120px);margin-top:clamp(40px,6vw,90px);align-items:end}
+.duo2 figure{display:grid;justify-items:center;text-align:center}
+.duo2 img{height:clamp(260px,34vw,560px);width:auto;margin-bottom:26px}
+.duo2 h3{font:700 1.2em/1.3 U;margin-bottom:8px}.duo2 p{max-width:36ch}.duo2 .bag{margin-top:12px;font-weight:700}
+
+/* 8 recipes */
+.rec{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,2.4vw,36px)}
+.rec .h{grid-column:1/8;font-size:clamp(40px,5.4vw,96px)}
+.rec .lead{grid-column:8/13;align-self:end;font-size:1.2em;font-weight:600;line-height:1.35}
+.rec .big{grid-column:1/8;grid-row:2/4;overflow:hidden;aspect-ratio:16/10;align-self:start}
+.rec .big img{width:100%;height:116%;object-fit:cover;margin-top:-8%}
+.rec article{grid-column:8/13;border-top:1px solid;padding-top:16px}
+.rec article:last-of-type{grid-column:3/11}
+.rec h3{font:700 1.2em/1.3 U;margin-bottom:6px}
+
+/* 9 brewing */
+.brew{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,90px);align-items:start}
+.brew .h{font-size:clamp(36px,4.4vw,80px)}
+.brew .ph{margin-top:32px;overflow:hidden;aspect-ratio:3/2}.brew .ph img{width:100%;height:116%;object-fit:cover;margin-top:-8%}
+.brew .lead{font-size:1.2em;font-weight:600;line-height:1.35;margin-bottom:18px}
+.brew details{border-top:1px solid}.brew details:last-child{border-bottom:1px solid}
+.brew summary{display:flex;justify-content:space-between;align-items:center;min-height:68px;font:700 1.15em/1.3 U;cursor:pointer;list-style:none}
+.brew summary::-webkit-details-marker{display:none}
+.brew summary:after{content:"+";font-size:1.4em;transition:transform .3s var(--ease)}
+.brew details[open] summary:after{transform:rotate(45deg)}
+.brew details p{padding:0 0 20px}
+
+/* 10 community: full-bleed real photo */
+#community{padding:0 0 clamp(64px,10vh,120px)}
+#community .ph{aspect-ratio:12/5;overflow:hidden}
+#community .ph img{width:100%;height:116%;object-fit:cover;object-position:30% 50%;margin-top:-8%}
+#community .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,2.4vw,36px);align-items:end;padding-top:clamp(40px,6vw,88px)}
+#community .h{grid-column:1/8;font-size:clamp(44px,6vw,110px)}
+#community .chair{grid-column:8/13;display:grid;gap:16px;justify-items:start;padding-top:22px;border-top:1px solid}
+#community .chair h3{font-size:clamp(26px,2.4vw,42px)}
+
+/* 11 contact and trade */
+.kon{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,2.4vw,36px)}
+.kon>div{grid-column:1/9;grid-row:1}
+.kon>img{grid-column:8/13;grid-row:1;align-self:start}
+.kon .h{font-size:clamp(48px,7vw,130px)}
+.kon .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.kon .cols div{border-top:1px solid;padding-top:18px;display:grid;gap:18px;align-content:start}
+.kon .cols .btn{justify-self:start}
+
+/* 12 brand story */
+.close{display:grid;justify-items:center;text-align:center}
+.close .bigmk{display:block;width:72px;height:72px;margin-bottom:32px;background:currentColor;-webkit-mask:url(assets/mark.svg) center/contain no-repeat;mask:url(assets/mark.svg) center/contain no-repeat}
+.close .h{font-size:clamp(52px,9vw,170px)}
+.close h3{font:700 1.35em/1.4 U;margin-top:32px}.close p{max-width:40ch;margin:8px auto 0}
+.k{justify-self:center;width:min(100%,460px);aspect-ratio:263/264;background:url(assets/k-fill.webp) 46% 45%/auto 118%;-webkit-mask:url(assets/k-mask.svg) center/contain no-repeat;mask:url(assets/k-mask.svg) center/contain no-repeat}
+
+/* 13 footer */
+footer{padding:28px 0 36px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer nav{display:flex;flex-wrap:wrap;gap:0 24px}footer a{min-height:48px;display:flex;align-items:center;font-weight:600}
+
+@media(max-width:819px){
+ :root{--navh:60px}
+ .order,.brew{grid-template-columns:1fr}
+ .xrow{grid-template-columns:1fr}
+ .origin{display:block}.origin .otext{margin-top:8px}.origin .k{width:70%;margin-top:28px}.origin .cupw{width:86%;margin:28px 0 0 auto}
+ .cfg .r{grid-template-columns:1fr}
+ .rhead .arrows{display:none}
+ .order .ph{width:70%;justify-self:center}
+ .order .ctl{grid-template-columns:1fr}
+ .duo2 img{height:min(64vw,300px)}
+ .rec{display:block}.rec>*+*{margin-top:22px}
+ .brew .ph{margin-top:24px}
+ #community .wrap{display:block}#community .chair{margin-top:28px;display:flex;flex-direction:column;align-items:flex-start}#community .ph{aspect-ratio:auto;height:56svh}
+ .kon{display:block}.kon>img{margin-top:32px}.kon .cols{grid-template-columns:1fr}
+ footer .wrap{display:grid;grid-template-columns:1fr auto}footer nav{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.js [data-reveal]{opacity:1;transform:none;transition:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="ground" aria-hidden="true"></div>
+
+<!-- 1 promotional utility bar (fixed Ink, outside the blend) -->
+<div id="ubar"><div class="wrap"><span>Christmas Duo · R270</span><a href="#christmas">View gift ↓</a><button class="x" type="button" aria-label="Close">×</button></div></div>
+
+<header class="nav"><div class="wrap navin">
+ <nav class="wide" aria-label="Main"><a href="#range">Coffee</a><a href="#christmas">Christmas</a><a href="#recipes">Recipes</a><a href="#konnect">Trade</a></nav>
+ <button class="mbtn" type="button" aria-expanded="false" aria-controls="menu"><svg class="io" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="currentColor" stroke-width="2"/></svg><svg class="ix" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M4 1l14 14M18 1L4 15" stroke="currentColor" stroke-width="2"/></svg><span>Menu</span></button>
+ <a class="logo" href="#top" aria-label="Kali Kofi"><i class="mk"></i><i class="wm"></i></a>
+ <a class="ord" href="#order">Order ↗</a>
+</div>
+<nav id="menu" aria-label="Menu" hidden><a href="#range">Coffee</a><a href="#origin">Origin</a><a href="#recipes">Recipes</a><a href="#brewing">Brew guides</a><a href="#christmas">Christmas</a><a href="#konnect">Trade</a><a href="#konnect">Contact</a><a href="#about">About</a></nav>
+</header>
+
+<main id="top">
+<!-- 2 hero -->
+<section id="hero" data-bg="ivory"><div class="pin">
+ <p class="lab orig">Single origin &nbsp;/&nbsp; Malawi</p>
+ <h1 aria-label="Kali Kofi"><i class="wmh"></i></h1>
+ <div class="pack"><img class="cut" src="assets/pack-mg.webp" alt="Kali Kofi Medium Roast, 250g" width="686" height="1083" fetchpriority="high"></div>
+ <p class="h hl"><b>Kultivated</b><br>in Malawi.</p>
+ <div class="hr"><p class="h"><b>Enjoyed</b><br>anywhere.</p><a class="btn fill" href="#range">Shop Kofi <span aria-hidden="true">↘</span></a></div>
+</div></section>
+
+<!-- 3 current promotion -->
+<section id="christmas" class="sec" data-bg="moss"><div class="wrap xmas">
+ <p class="lab" data-reveal>Christmas Edition</p>
+ <h2 class="h" data-reveal style="--i:1"><b>Two roasts.</b><br>One gift.</h2>
+ <div class="img"><img class="cut" src="assets/xmas-duo.webp" alt="Christmas duo: Medium Roast and Dark Roast, tied with a red ribbon" width="852" height="785" loading="lazy"></div>
+ <div class="xrow">
+  <div data-reveal><p class="t">Medium + Dark Roast · <span class="nb">2 × 250g gift bundle for</span></p><strong class="price" data-total="x">R270</strong></div>
+  <div class="cfg" data-reveal style="--i:1">
+   <div class="r"><h3>Medium Roast · 250g</h3><div class="seg" role="group" aria-label="Medium Roast grind" data-grind="xm"><button type="button" data-g="g" aria-pressed="true">Ground</button><button type="button" data-g="w" aria-pressed="false">Whole bean</button></div></div>
+   <div class="r"><h3>Dark Roast · 250g</h3><div class="seg" role="group" aria-label="Dark Roast grind" data-grind="xd"><button type="button" data-g="g" aria-pressed="true">Ground</button><button type="button" data-g="w" aria-pressed="false">Whole bean</button></div></div>
+   <div class="go"><div class="qty" role="group" aria-label="Duo quantity" data-qty="x"><button type="button" data-q="-1" aria-label="One less">−</button><output aria-live="polite">1</output><button type="button" data-q="1" aria-label="One more">+</button></div><a class="btn fill" data-wa="x" target="_blank" rel="noopener">Order on WhatsApp <span aria-hidden="true">↗</span></a></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- 4 origin -->
+<section id="origin" class="sec" data-bg="ink"><div class="wrap origin">
+ <h2 class="h" data-reveal><b>100%</b> Arabica,<br><b>roasted in South Africa</b></h2>
+ <div class="k" data-grow role="img" aria-label="Kali Kofi mark filled with ripe coffee cherries"></div>
+ <div class="otext">
+  <p data-reveal style="--i:1">Kali Kofi begins in the northern hills of Malawi, where the beans are washed and dried in the sun. From there they travel to South Africa, where they are freshly roasted and packed for your table.</p>
+  <p data-reveal style="--i:2">Pour Kali Kofi for someone who has never tasted specialty coffee from Malawi.</p>
+ </div>
+ <div class="cupw"><img id="cup" class="cut" src="assets/cup-malawi.webp" alt="Cup of coffee with the map of Malawi poured in milk" width="1110" height="972" loading="lazy"><img class="beans cut" src="assets/beans.webp" alt="" width="490" height="310" loading="lazy"></div>
+</div></section>
+
+<!-- 5 product range -->
+<section id="range" class="sec" data-bg="ivory">
+ <div class="wrap rhead"><h2 class="h" data-reveal><b>Our range</b><br>of specialty <b>coffee.</b></h2>
+  <div class="arrows"><button type="button" data-dir="-1" aria-label="Previous coffee">←</button><button type="button" data-dir="1" aria-label="Next coffee">→</button></div></div>
+ <div class="wrap" style="padding:0"><div class="track" tabindex="0" aria-label="Coffee range, swipe to see more">
+  <article class="card m" data-k="m" data-g="g"><img src="assets/pack-mg.webp" alt="Medium Roast, ground, 250g" width="686" height="1084" loading="lazy"><div><h3>Medium Roast</h3><p class="n">Milk chocolate, caramel, and stone fruit.</p><p class="pr"><b>R150</b> · 250g</p><div class="seg" role="group" aria-label="Medium Roast grind" data-cg><button type="button" data-g="g" aria-pressed="true">Ground</button><button type="button" data-g="w" aria-pressed="false">Whole bean</button></div><button class="btn pick" type="button" aria-pressed="false">Choose</button></div></article>
+  <article class="card d" data-k="d" data-g="g"><img src="assets/pack-dg.webp" alt="Dark Roast, ground, 250g" width="686" height="1084" loading="lazy"><div><h3>Dark Roast</h3><p class="n">Dark chocolate, cacao, and dried fig.</p><p class="pr"><b>R150</b> · 250g</p><div class="seg" role="group" aria-label="Dark Roast grind" data-cg><button type="button" data-g="g" aria-pressed="true">Ground</button><button type="button" data-g="w" aria-pressed="false">Whole bean</button></div><button class="btn pick" type="button" aria-pressed="false">Choose</button></div></article>
+ </div></div>
+</section>
+
+<!-- 6 order configuration -->
+<section id="order" class="sec" data-bg="ink"><div class="wrap order">
+ <div class="ph"><img data-shot="g" src="assets/open-ground.jpg" alt="Open bag of ground coffee" width="1400" height="1400" loading="lazy"><img data-shot="w" src="assets/open-whole.jpg" alt="Open bag of whole bean coffee" width="1400" height="1400" loading="lazy" hidden></div>
+ <div>
+  <h2 id="oname">Medium Roast</h2>
+  <div class="ctl">
+   <div class="seg" role="group" aria-label="Roast" data-roast><button type="button" data-r="m" aria-pressed="true">Medium</button><button type="button" data-r="d" aria-pressed="false">Dark</button></div>
+   <div class="seg" role="group" aria-label="Grind" data-grind="o"><button type="button" data-g="g" aria-pressed="true">Ground</button><button type="button" data-g="w" aria-pressed="false">Whole bean</button></div>
+   <div class="qty" role="group" aria-label="Quantity" data-qty="o"><button type="button" data-q="-1" aria-label="One less">−</button><output aria-live="polite">1</output><button type="button" data-q="1" aria-label="One more">+</button></div>
+  </div>
+  <div class="end"><strong class="price" data-total="o">R150</strong><a class="btn fill" data-wa="o" target="_blank" rel="noopener">Order on WhatsApp <span aria-hidden="true">↗</span></a></div>
+  <p class="tip">If you like to grind your own, choose whole bean. If you’d rather get straight to pouring, choose ground.</p>
+ </div>
+</div></section>
+
+<!-- 7 product pairings: hot and milky against cold and iced -->
+<section id="pairs" class="sec" data-bg="white"><div class="wrap pairs">
+ <h2 class="h" data-reveal><b>How do</b> you take <b>yours?</b></h2>
+ <p class="lead" data-reveal style="--i:1">Some take it black, some with milk, and some over ice. Make one of each and sit down together.</p>
+ <div class="duo2">
+  <figure><img class="cut" data-pull="-1" src="assets/milk-pour.webp" alt="Milk poured into a cup of coffee" width="810" height="1484" loading="lazy"><figcaption><h3>Milk and black coffee pair</h3><p>Grind Medium Roast for a flat white. Keep Dark Roast ground for a black pour-over.</p><p class="bag">Medium Roast · 250g · Whole bean<br>Dark Roast · 250g · Ground</p></figcaption></figure>
+  <figure><img class="cut" data-pull="1" src="assets/iced-splash.webp" alt="Iced coffee with milk splashing over the glass" width="1630" height="1980" loading="lazy"><figcaption><h3>No grinder at home pair</h3><p>Two bags of ground coffee. Brew Medium Roast in the morning plunger and pour a stronger Dark Roast over ice later.</p><p class="bag">Medium Roast · 250g · Ground<br>Dark Roast · 250g · Ground</p></figcaption></figure>
+ </div>
+</div></section>
+
+<!-- 8 recipes and product applications -->
+<section id="recipes" class="sec" data-bg="moss"><div class="wrap rec">
+ <h2 class="h" data-reveal><b>Hot or iced<br>coffee</b> recipes.</h2>
+ <p class="lead" data-reveal style="--i:1">The same bag makes a steaming cup at sunrise and an ice-cold one in the afternoon.</p>
+ <div class="big"><img data-par src="assets/lineup.jpg" alt="Hot and iced coffees in Kali Kofi engraved cups and glasses" width="1400" height="787" loading="lazy"></div>
+ <article data-reveal><h3>Iced coffee</h3><p>Brew Dark Roast at twice your usual strength. Fill a tall glass with ice, pour the coffee over it, and stir. Serve black or add a splash of milk.</p></article>
+ <article data-reveal style="--i:1"><h3>Milk and espresso</h3><p>Start with a double espresso of Medium Roast. Add an equal volume of warm milk for a cortado, twice as much silky steamed milk for a flat white, or three parts milk to one part espresso for a latte.</p></article>
+ <article data-reveal style="--i:2"><h3>Espresso martini</h3><p>Chill a coupe. Shake 30 to 40 ml of fresh Dark Roast espresso with 60 ml of vodka, 30 ml of coffee liqueur, and ice for 15 to 20 seconds. Double-strain into the chilled glass.</p></article>
+</div></section>
+
+<!-- 9 roasting and brewing -->
+<section id="brewing" class="sec" data-bg="ivory"><div class="wrap brew">
+ <div><h2 class="h" data-reveal><b>Roasted with<br>intention.</b><br>Brewed how<br>you like it.</h2>
+  <div class="ph"><img data-par src="assets/pourover.webp" alt="Water poured over ground coffee in a ceramic dripper" width="1536" height="1024" loading="lazy"></div></div>
+ <div>
+  <p class="lead" data-reveal>Leave a cold brew to take its time, or make a single-serve drip in minutes.</p>
+  <details><summary>Plunger / French press</summary><p>Coarse grind, 15g coffee, 225ml water</p></details>
+  <details><summary>Filter or pour-over</summary><p>Medium to medium-fine grind, 15g coffee, 250ml water</p></details>
+  <details><summary>Espresso</summary><p>Fine grind, 18g coffee, 36g espresso yield</p></details>
+  <details><summary>Moka pot</summary><p>Fine grind, Dark Roast</p></details>
+ </div>
+</div></section>
+
+<!-- 10 community -->
+<section id="community" class="sec" data-bg="ink">
+ <div class="ph"><img data-par src="assets/community.jpg" alt="A bag of Kali Kofi Medium Roast on a café table beside a milk jug and a cup" width="1600" height="667" loading="lazy"></div>
+ <div class="wrap">
+  <h2 class="h" data-reveal><b>Who will<br>you share</b> it with?</h2>
+  <div class="chair" data-reveal style="--i:1"><h3 class="h"><b>Pull up a</b> chair.</h3><p>Message us on WhatsApp and we’ll share new roasts, recipes, and brew guides.</p><a class="btn fill" data-wa="n" target="_blank" rel="noopener">Message us <span aria-hidden="true">↗</span></a></div>
+ </div>
+</section>
+
+<!-- 11 contact and trade -->
+<section id="konnect" class="sec" data-bg="white"><div class="wrap kon">
+ <div>
+  <h2 class="h" data-reveal><b>Lets<br>Konnect</b><br>over a Kofi.</h2>
+  <div class="cols">
+   <div data-reveal><p>Whether you’d like one bag for home or a full shelf for your shop, you’ll find us on WhatsApp.</p><a class="btn fill" data-wa="c" target="_blank" rel="noopener">Chat on WhatsApp <span aria-hidden="true">↗</span></a></div>
+   <div data-reveal style="--i:1"><p>If you run a café or hotel, we’d love to help you pour Kali Kofi for your guests.</p><a class="btn" data-wa="t" target="_blank" rel="noopener">Talk trade <span aria-hidden="true">↗</span></a></div>
+  </div>
+ </div>
+ <img class="cut" data-float src="assets/mugs.webp" alt="A cup of coffee with milk beside a mug of black coffee" width="1299" height="595" loading="lazy">
+</div></section>
+
+<!-- 12 brand story and closing -->
+<section id="about" class="sec" data-bg="moss"><div class="wrap close">
+ <i class="bigmk" aria-hidden="true"></i>
+ <div><h2 class="h" data-reveal><b>Kultivate</b> a life<br><b>worth</b> living.</h2>
+  <h3 data-reveal style="--i:1">For me, because of we.</h3>
+  <p data-reveal style="--i:2">Coffee keeps you going. Kofi gives you a reason to stay, and someone to stay with.</p></div>
+</div></section>
+</main>
+
+<!-- 13 footer -->
+<footer data-bg="ink"><div class="wrap">
+ <a class="logo" href="#top" aria-label="Kali Kofi"><i class="mk"></i><i class="wm"></i></a>
+ <nav aria-label="Footer"><a href="#range">Shop</a><a href="#christmas">Christmas</a><a href="#konnect">Trade</a><a href="#konnect">Contact</a><a href="#about">About</a><a href="#brewing">Brew guides</a></nav>
+ <a href="#top">Back to top ↑</a>
+</div></footer>
+
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<script>
+{ // block scope: keeps these names apart from the Lenis script's globals
+const $=(s,r=document)=>r.querySelector(s),all=(s,r=document)=>[...r.querySelectorAll(s)]
+
+// ---------- orders: every link opens WhatsApp with the message typed in; nothing is sent until the visitor presses send there
+const WA=$('meta[name=wa]').content
+const ROAST={m:'Medium',d:'Dark'},GRIND={g:'Ground',w:'Whole bean'},SINGLE=150,DUO=270
+const ASK='\nPlease confirm availability, collection or delivery options and the final total.'
+const o={kind:'m',grind:'g',q:1},duo={m:'g',d:'g',q:1}
+function text(k){
+ if(k==='o'){const t=SINGLE*o.q;return `Hi Kali Kofi, I’d like to order:\n${o.q} × ${ROAST[o.kind]} Roast · 250g · ${GRIND[o.grind]} · R${t}\nCoffee subtotal: R${t}`+ASK}
+ if(k==='x'){const t=DUO*duo.q;return `Hi Kali Kofi, I’d like to order ${duo.q} × Christmas Duo.\nEach duo includes: Medium Roast (250g, ${GRIND[duo.m]}), Dark Roast (250g, ${GRIND[duo.d]}).\nCoffee subtotal: R${t}`+ASK}
+ return 'Hi Kali Kofi, '+{n:'Please share new roasts, recipes, and brew guides with me.',c:'I have a question about your coffee.',t:'I’d like to enquire about coffee for my café or hotel.'}[k]
+}
+function paint(){
+ $('#oname').textContent=ROAST[o.kind]+' Roast'
+ all('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===o.kind))
+ all('[data-grind]').forEach(s=>{const k=s.dataset.grind,v=k==='o'?o.grind:duo[k[1]];all('button',s).forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===v))})
+ for(const[k,st,unit]of[['o',o,SINGLE],['x',duo,DUO]]){const q=$(`[data-qty="${k}"]`);$('output',q).textContent=st.q;$('[data-q="-1"]',q).disabled=st.q<2;$(`[data-total="${k}"]`).textContent='R'+unit*st.q}
+ all('.card').forEach(c=>{const k=c.dataset.k,g=c.dataset.g,on=k===o.kind&&g===o.grind,p=$('.pick',c),im=$('img',c)
+  p.setAttribute('aria-pressed',on);p.textContent=on?'✓ Selected':'Choose'
+  all('[data-cg] button',c).forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g))
+  im.src=`assets/pack-${k}${g}.webp`;im.alt=`${ROAST[k]} Roast, ${GRIND[g].toLowerCase()}, 250g`})
+ all('[data-shot]').forEach(i=>i.hidden=i.dataset.shot!==o.grind)
+ all('[data-wa]').forEach(a=>a.href=`https://wa.me/${WA}?text=`+encodeURIComponent(text(a.dataset.wa)))
+}
+all('[data-r]').forEach(b=>b.onclick=()=>{o.kind=b.dataset.r;paint()})
+all('[data-grind] button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.grind;k==='o'?o.grind=b.dataset.g:duo[k[1]]=b.dataset.g;paint()})
+all('[data-qty] [data-q]').forEach(b=>b.onclick=()=>{const st=b.closest('[data-qty]').dataset.qty==='o'?o:duo;st.q=Math.max(1,st.q+ +b.dataset.q);paint()})
+all('.card').forEach(c=>{$('.pick',c).onclick=()=>{o.kind=c.dataset.k;o.grind=c.dataset.g;paint()};all('[data-cg] button',c).forEach(b=>b.onclick=()=>{c.dataset.g=o.grind=b.dataset.g;o.kind=c.dataset.k;paint()})})
+paint()
+// self-check of the money paths
+console.assert(text('o').includes('1 × Medium Roast · 250g · Ground · R150'),'single text')
+duo.d='w';duo.q=2;console.assert(text('x').includes('2 × Christmas Duo')&&text('x').includes('Medium Roast (250g, Ground), Dark Roast (250g, Whole bean)')&&text('x').includes('R540'),'duo text')
+o.q=2;console.assert(text('o').includes('R300'),'single qty')
+duo.d='g';duo.q=1;o.q=1;paint()
+
+// ---------- range: swipe or arrows; on a phone the card that settles in view becomes the order
+const track=$('.track'),cards=all('.card',track)
+all('.arrows button').forEach(b=>b.onclick=()=>track.scrollBy({left:+b.dataset.dir*(cards[0].offsetWidth+20),behavior:'smooth'}))
+function arrows(){const m=track.scrollWidth-track.clientWidth;$('.arrows').classList.toggle('none',m<4);all('.arrows button').forEach(b=>b.disabled=m<4||(+b.dataset.dir<0?track.scrollLeft<4:track.scrollLeft>m-4))}
+let settle;track.addEventListener('scroll',()=>{arrows();clearTimeout(settle);settle=setTimeout(()=>{
+ if(track.scrollWidth-track.clientWidth<4)return
+ const mid=track.getBoundingClientRect().left+track.clientWidth*.35
+ const c=cards.reduce((a,b)=>Math.abs(b.getBoundingClientRect().left-mid)<Math.abs(a.getBoundingClientRect().left-mid)?b:a)
+ if(innerWidth<820&&(o.kind!==c.dataset.k||o.grind!==c.dataset.g)){o.kind=c.dataset.k;o.grind=c.dataset.g;paint()}},140)},{passive:true})
+arrows();addEventListener('resize',arrows)
+
+// ---------- utility bar and menu
+const ub=$('#ubar');if(sessionStorage.kkUbar)ub.hidden=true;$('.x',ub).onclick=()=>{ub.hidden=true;sessionStorage.kkUbar=1}
+const mb=$('.mbtn'),menu=$('#menu'),setM=v=>{menu.hidden=!v;mb.setAttribute('aria-expanded',v);document.body.style.overflow=v?'hidden':'';lenis&&(v?lenis.stop():lenis.start())}
+mb.onclick=()=>setM(menu.hidden);addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setM(false);mb.focus()}});matchMedia('(min-width:1100px)').addEventListener('change',()=>setM(false))
+
+// ---------- reveals
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'})
+all('[data-reveal]').forEach(e=>io.observe(e));setTimeout(()=>all('[data-reveal]').forEach(e=>e.classList.add('is-in')),6000)
+
+// ---------- the scroll: one loop, Lenis at a medium pace, every section reads its own progress
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches
+let lenis=null
+if(!still&&window.Lenis)lenis=new Lenis({lerp:.09,smoothWheel:true,wheelMultiplier:.9})
+all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=a.getAttribute('href'),el=t==='#top'?0:$(t);if(el==null)return;e.preventDefault();setM(false);lenis?lenis.scrollTo(el,{offset:t==='#top'?0:-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh')),duration:1.6}):(t==='#top'?scrollTo(0,0):el.scrollIntoView())}))
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),range=(v,a,b)=>clamp((v-a)/(b-a))
+const smooth=t=>t*t*(3-2*t),out=t=>1-(1-t)**3
+
+// colour: only palette colours ever show. The ground takes the colour of the section under the nav;
+// each later section opens from an inset rounded panel to full width as its top rises from the bottom to 35% of the screen
+const LIGHT={ivory:1,white:1},grounds=all('[data-bg]'),root=document.documentElement.style,navEl=$('.nav')
+let curBg=''
+function ground(vh){
+ const line=navEl.getBoundingClientRect().bottom,cx=Math.max(16,innerWidth*.05),tops=grounds.map(g=>g.getBoundingClientRect().top)
+ let i=0;while(i<grounds.length-1&&tops[i+1]<=line+1)i++
+ const c=grounds[i].dataset.bg
+ if(c!==curBg){curBg=c;root.setProperty('--bg',`var(--${c})`);root.setProperty('--fg',LIGHT[c]?'var(--ink)':'var(--ivory)')}
+ grounds.forEach((g,j)=>{if(!j||g.tagName==='FOOTER')return; // the footer can never rise to 35%, so it stays full width
+  const t=still?1:out(range(tops[j],vh,vh*.35));g.style.setProperty('--cx',((1-t)*cx).toFixed(1)+'px');g.style.setProperty('--cr',((1-t)*36).toFixed(1)+'px')})
+}
+
+// hero stage beats, as windows of the stage's progress
+// 0.00-0.45 the pack rises into place and the two lines slide in
+// 0.55-1.00 the pack lifts away and the stage hands over to the Christmas Moss
+const hero=$('#hero'),hpack=$('#hero .pack'),hl=$('#hero .hl'),hr=$('#hero .hr'),hw=$('#hero h1'),cup=$('#cup'),duoImg=$('#christmas .img'),pulls=all('[data-pull]'),pars=all('[data-par]'),flo=$('[data-float]'),kk=$('[data-grow]')
+const seen=el=>{const r=el.getBoundingClientRect(),vh=innerHeight;return{p:clamp((vh-r.top)/(vh+r.height)),on:r.bottom>0&&r.top<vh}}
+let lastY=-1,lastW=0
+function frame(time){
+ lenis?.raf(time)
+ const y=scrollY,vh=innerHeight
+ if(y!==lastY||innerWidth!==lastW){lastY=y;lastW=innerWidth
+  // read everything first
+  const hr0=hero.getBoundingClientRect(),hp=clamp(-hr0.top/Math.max(1,hr0.height-vh)),sd=seen(duoImg),sc=seen(cup),sk=seen(kk),sf=seen(flo),sp=pulls.map(seen),sr=pars.map(e=>seen(e.parentNode))
+  ground(vh)
+  // then write
+  if(hr0.bottom>0){const rise=out(range(hp,0,.45)),lift=smooth(range(hp,.55,1))
+   hpack.style.transform=`translate3d(0,${(1-rise)*22-lift*30}vh,0) scale(${.86+.14*rise-.12*lift}) rotate(${(1-rise)*-6}deg)`
+   hl.style.transform=`translate3d(${(1-rise)*-12}vw,0,0)`;hl.style.opacity=rise*(1-lift)
+   hr.style.transform=`translate3d(${(1-rise)*12}vw,0,0)`;hr.style.opacity=rise*(1-lift)
+   hw.style.transform=`translate3d(0,${-lift*12}vh,0)`;hw.style.opacity=1-lift*.85}
+  if(sd.on){const t=out(range(sd.p,0,.4));duoImg.style.transform=`translate3d(0,${((1-t)*16).toFixed(2)}vh,0) scale(${(.7+.3*t).toFixed(3)})`}
+  if(sc.on)cup.style.transform=`rotate(${(-70*(1-out(range(sc.p,0,.6)))).toFixed(2)}deg)`
+  pulls.forEach((e,i)=>{if(sp[i].on){const t=out(range(sp[i].p,.05,.55));e.style.transform=`translate3d(${(1-t)*-(+e.dataset.pull)*18}vw,0,0)`}})
+  pars.forEach((e,i)=>{if(sr[i].on)e.style.transform=`translate3d(0,${((sr[i].p-.5)*14).toFixed(2)}%,0)`})
+  if(sf.on)flo.style.transform=`translate3d(0,${((.5-sf.p)*18).toFixed(1)}%,0) rotate(${((.5-sf.p)*6).toFixed(2)}deg)`
+  if(sk.on)kk.style.transform=`scale(${(.82+.18*out(range(sk.p,0,.55))).toFixed(3)})`
+ }
+ requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+}
+</script>
+</body>
+</html>
